@@ -22,6 +22,8 @@ import JahresinspektionPlanenDetailPage from '@/pages/JahresinspektionPlanenDeta
 import RechnungsPdfErstellenPage from '@/pages/RechnungsPdfErstellenPage';
 import RechnungsPdfErstellenDetailPage from '@/pages/RechnungsPdfErstellenDetailPage';
 // <custom:imports>
+const JahresinspektionPlanenIntent = lazy(() => import('@/pages/intents/JahresinspektionPlanenPage'));
+const RechnungPdfPage = lazy(() => import('@/pages/intents/RechnungPdfPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -53,6 +55,8 @@ export default function App() {
                 <Route path="admin" element={<AdminPage />} />
                 <Route path="verwaltung/oeffentliche-seiten" element={<PublicPagesAdmin />} />
                 {/* <custom:routes> */}
+                <Route path="intents/jahresinspektion-planen" element={<Suspense fallback={null}><JahresinspektionPlanenIntent /></Suspense>} />
+                <Route path="intents/rechnung-pdf" element={<Suspense fallback={null}><RechnungPdfPage /></Suspense>} />
                 {/* </custom:routes> */}
               </Route>
             </Routes>

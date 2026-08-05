@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconCalendarPlus, IconFileInvoice } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -35,6 +36,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/jahresinspektion-planen', label: 'Jahresinspektion planen', icon: IconCalendarPlus, description: 'Fahrzeug auswählen und Jahresinspektion mit Termin anlegen' },
+  { path: '/intents/rechnung-pdf', label: 'Rechnung als PDF', icon: IconFileInvoice, description: 'Rechnung auswählen und Dokument mit Rechnungsdaten speichern' },
   // </custom:intents>
 ];
 
@@ -45,4 +48,4 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
