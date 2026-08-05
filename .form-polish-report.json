@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, Adresse, Kontakt). Keine Preise, keine Datumspaare, keine berechenbaren Beziehungen."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["letzte_inspektion"],
+      "computed_keys": [],
+      "reason": "Fahrzeugstammdaten mit Inspektionsverlauf. Baujahr und Kilometerstand sind Metadaten, nicht berechenbar. Inspektionstermin hat kein Folgetermin (kein dateDiff)."
+    },
+    "Aufträge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["status", "geplanter_termin"],
+      "computed_keys": [],
+      "reason": "Auftragsverwaltung mit Status-Pipeline und zwei applookups (Kunde, Fahrzeug). Keine Preisfelder, keine berechenbaren Kosten. Termin-Paar (geplant/fertig) ohne Dauer-Relevanz."
+    },
+    "Rechnungen": {
+      "placeholders_set": 10,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "status", "mwst_satz"],
+      "computed_keys": ["mwst_betrag", "_brutto_gesamt"],
+      "reason": "Rechnungs-Abrechnung mit explizitem Netto-Brutto-Modell. MwSt-Satz ist ein Lookup (19%/7%/0%) → Conditional-Computed nötig. mwst_betrag = netto × satz(lookup), brutto = netto + mwst."
+    },
+    "JahresinspektionPlanen": {
+      "placeholders_set": 3,
+      "defaults_keys": ["wunschtermin"],
+      "computed_keys": [],
+      "reason": "Inspektions-Planungs-Intent. Nur Fahrzeug-Applookup (kein Preis) und Terminfeld mit Hinweis. Nichts berechenbar."
+    },
+    "RechnungsPdfErstellen": {
+      "placeholders_set": 4,
+      "defaults_keys": ["erstellt_am"],
+      "computed_keys": [],
+      "reason": "PDF-Erstellungs-Intent. Applookup auf Rechnungen (nur Informativ), Dokumentierungsfelder. Nichts berechenbar."
+    }
+  },
+  "summary": {
+    "total_placeholders": 41,
+    "entities_with_enhancements": 5,
+    "computed_keys_total": 2,
+    "defaults_keys_total": 11,
+    "notes": "Schwerpunkt auf Rechnungen (einzige Entity mit finanziellem Modell: MwSt-Conditional). Alle Datums-Defaults folgen der Semantik (heute für Erfassungsdatum, today+14 für Fälligkeitsdatum, today für Inspektionstermin und PDF-Dokumentation)."
+  }
+}

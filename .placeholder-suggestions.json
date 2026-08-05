@@ -1,0 +1,55 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "vorname": "z. B. Hans",
+    "email": "z. B. hans@example.de",
+    "telefon": "z. B. 030-123456",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "plz": "z. B. 10115",
+    "ort": "z. B. Berlin"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-AB-1234",
+    "marke": "z. B. Volkswagen",
+    "modell": "z. B. Golf",
+    "baujahr": "z. B. 2019",
+    "fin": "z. B. WVWZZZ3CZ5E123456",
+    "kilometerstand": "z. B. 45000",
+    "letzte_inspektion": "Wann war die letzte Inspektion?",
+    "kunde": "Wähle einen Kunden"
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. A-2026-001",
+    "status": "z. B. Offen, In Bearbeitung",
+    "arbeitsbeschreibung": "Was soll repariert oder gewartet werden? Beschreibe alle Arbeitsschritte.",
+    "geplanter_termin": "Wann soll die Arbeit starten?",
+    "fertigstellung": "Wann war die Arbeit fertig?",
+    "bemerkungen": "Besonderheiten, Probleme, Austauschteile, Messungen...",
+    "kunde": "Wähle einen Kunden",
+    "fahrzeug": "Wähle das Fahrzeug"
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. R-2026-001",
+    "rechnungsdatum": "Wann wird die Rechnung ausgestellt?",
+    "faelligkeitsdatum": "Wann ist die Zahlung fällig?",
+    "status": "z. B. Offen, Bezahlt",
+    "nettobetrag": "z. B. 500,00",
+    "mwst_satz": "z. B. 19 %, 7 %, 0 %",
+    "bruttobetrag": "z. B. 595,00",
+    "bemerkungen": "Zahlungsbedingungen, Hinweise, Referenzen...",
+    "kunde": "Wähle einen Kunden",
+    "auftrag": "Zugehöriger Auftrag (optional)"
+  },
+  "JahresinspektionPlanenDialog.tsx": {
+    "fahrzeug": "Welches Fahrzeug?",
+    "wunschtermin": "Wann möchte der Kunde die Inspektion?",
+    "zusatzhinweise": "Besondere Prüfungen, bekannte Probleme, Wartungshistorie..."
+  },
+  "RechnungsPdfErstellenDialog.tsx": {
+    "rechnung": "Welche Rechnung soll zum PDF werden?",
+    "erstellt_am": "Dokumentationsdatum",
+    "erstellt_von": "z. B. Name des Bearbeiters",
+    "anmerkungen": "Notizen zum PDF, Besonderheiten, Anlagen..."
+  }
+}
