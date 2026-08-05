@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 7,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne Geschäftslogik oder Berechnungen"
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["letzte_inspektion"],
+      "computed_keys": [],
+      "reason": "Fahrzeugstammdaten mit Inspektionsdatum (heute-Default); keine Berechnungen, da Baujahr/Kilometerstand sind unabhängige Metriken"
+    },
+    "Aufträge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["status", "geplanter_termin"],
+      "computed_keys": [],
+      "reason": "Auftragsmanagement (Kunde+Fahrzeug applookups, Status lookup); keine Berechnungen nötig, Arbeitsbeschreibung ist reine Dokumentation"
+    },
+    "Rechnungen": {
+      "placeholders_set": 10,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "status", "mwst_satz"],
+      "computed_keys": ["_mwst_betrag", "bruttobetrag"],
+      "reason": "Klassische Rechnungs-Logik: Nettobetrag × MwSt-Satz (lookup-abhängig) → MwSt-Betrag (virtuell) + Nettobetrag → Bruttobetrag. Beide MODUS-2 (switch über mwst_satz lookup-key)"
+    },
+    "Jahresinspektion planen": {
+      "placeholders_set": 3,
+      "defaults_keys": ["wunschtermin"],
+      "computed_keys": [],
+      "reason": "Mini-Workflow zum Inspektionstermin buchen (Fahrzeug-applookup, Zeitangabe, Notizen); keine Berechnungen"
+    },
+    "Rechnungs-PDF erstellen": {
+      "placeholders_set": 4,
+      "defaults_keys": ["erstellt_am"],
+      "computed_keys": [],
+      "reason": "Dokumentation: PDF-Erstellung protokollieren (Rechnung, Erstellungsdatum, Benutzer, Anmerkungen); keine Berechnungen"
+    }
+  }
+}

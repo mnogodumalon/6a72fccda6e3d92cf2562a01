@@ -1,0 +1,54 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "vorname": "z. B. Michael",
+    "email": "z. B. michael@example.de",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42a",
+    "plz": "z. B. 10115",
+    "ort": "z. B. Berlin"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-AB 1234",
+    "marke": "z. B. Volkswagen",
+    "modell": "z. B. Golf",
+    "baujahr": "z. B. 2022",
+    "fin": "z. B. WVWZZZ3CZ9E123456",
+    "kilometerstand": "z. B. 45000",
+    "letzte_inspektion": "Wann fand die letzte Inspektion statt?",
+    "kunde": "Fahrzeughalter auswählen"
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AU-2026-001",
+    "status": "z. B. Offen, In Bearbeitung",
+    "arbeitsbeschreibung": "Was ist zu reparieren oder zu warten? Bremsanlage überprüfen, Ölwechsel, TÜV-Vorbereitung...",
+    "geplanter_termin": "Wann soll die Arbeit geplant sein?",
+    "fertigstellung": "Wann wurde die Arbeit abgeschlossen?",
+    "bemerkungen": "Besonderheiten, Kundennotizen, Material...",
+    "kunde": "Kunde auswählen",
+    "fahrzeug": "Welches Fahrzeug betrifft dieser Auftrag?"
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. RE-2026-001",
+    "rechnungsdatum": "Rechnungsdatum wählen",
+    "faelligkeitsdatum": "Bis wann soll gezahlt werden?",
+    "status": "z. B. Offen, Bezahlt",
+    "nettobetrag": "z. B. 1250.00",
+    "mwst_satz": "z. B. 19 %, 7 %",
+    "bruttobetrag": "z. B. 1487.50",
+    "bemerkungen": "Zahlungshinweise, Rechnungsdetails...",
+    "kunde": "Kunde für diese Rechnung",
+    "auftrag": "Zugehöriger Auftrag (optional)"
+  },
+  "JahresinspektionPlanenDialog.tsx": {
+    "fahrzeug": "Welches Fahrzeug wird inspiziert?",
+    "wunschtermin": "Wann soll die Inspektion stattfinden?",
+    "zusatzhinweise": "Bekannte Mängel, Kundenwünsche, Anliegen..."
+  },
+  "RechnungsPdfErstellenDialog.tsx": {
+    "rechnung": "Welche Rechnung als PDF exportieren?",
+    "erstellt_am": "Dokument-Datum wählen",
+    "erstellt_von": "z. B. Anna Schmidt",
+    "anmerkungen": "Besonderheiten im PDF, Zusatznoten..."
+  }
+}
