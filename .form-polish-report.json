@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Kontaktstammdaten ohne Geschäftsvorgänge — nichts berechenbar"
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Fahrzeugstammdaten mit Referenzen (Baujahr, KM, letzte Inspektion) — nichts berechenbar, keine Preisbeziehungen"
+    },
+    "Aufträge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["status", "geplanter_termin"],
+      "computed_keys": [],
+      "reason": "Auftragsverwaltung mit Planung — keine Preisfelder, keine Mengenmultiplikation, Status-Default auf 'offen'"
+    },
+    "Rechnungen": {
+      "placeholders_set": 10,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "status", "mwst_satz"],
+      "computed_keys": ["mwst_betrag", "bruttobetrag"],
+      "reason": "Klassische Rechnungs-Aggregation mit explizitem netto/mwst_satz/brutto-Feld — MODUS-2 computed für MwSt-Satz-Conditional (19%/7%/0%) auf Netto + Brutto als Netto+MwSt"
+    },
+    "Jahresinspektion planen": {
+      "placeholders_set": 3,
+      "defaults_keys": ["wunschtermin"],
+      "computed_keys": [],
+      "reason": "Intent-Dialog für Inspektionstermin-Planung — reine Datenerfassung, nichts berechenbar"
+    },
+    "Rechnungs-PDF erstellen": {
+      "placeholders_set": 4,
+      "defaults_keys": ["erstellt_am"],
+      "computed_keys": [],
+      "reason": "Intent-Dialog zur PDF-Generierung einer bereits existierenden Rechnung — keine Berechnungen nötig"
+    }
+  }
+}
