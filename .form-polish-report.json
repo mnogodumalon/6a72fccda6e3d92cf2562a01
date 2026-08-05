@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 7,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, Email, Adresse). Keine Number-Felder, keine Applookups mit Preis-Target, keine Datums-Paare. Nichts berechenbar."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Fahrzeug-Stammdaten mit Technik-Daten (Baujahr, Kilometerstand, Inspektionsdatum). Keine Preis-Felder, keine Paar-Daten. Reine Kontext-Daten."
+    },
+    "Aufträge": {
+      "placeholders_set": 7,
+      "defaults_keys": ["status"],
+      "computed_keys": [],
+      "reason": "Auftrags-Koordination mit Status (offen/in_bearbeitung/abgeschlossen/storniert). Keine Number-Felder, keine Preis-Berechnung. Geplanter Termin + Fertigstellung sind zwei date-Felder, aber keine Dauer-Berechnung nötig (Aufträge nicht Leistungen)."
+    },
+    "Rechnungen": {
+      "placeholders_set": 8,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "status", "mwst_satz"],
+      "computed_keys": ["mwst_betrag", "bruttobetrag"],
+      "reason": "Klassische Rechnungs-Aggregation mit explizitem Netto-Brutto-Schema. Nettobetrag (Input) × MwSt.-Satz-Lookup (19%/7%/0%) → MwSt-Betrag (MODUS-2 mit ctx.lookupKey switch) + Bruttobetrag (Netto + MwSt). Fälligkeitsdatum ist Zahlungsfrist (14 Tage nach Rechnungsdatum). Status startet mit 'offen'."
+    },
+    "Jahresinspektion planen": {
+      "placeholders_set": 3,
+      "defaults_keys": ["wunschtermin"],
+      "computed_keys": [],
+      "reason": "Inspektions-Anfrage mit Fahrzeug-Applookup und Wunschtermin (datetimeminute → withTime: true). Keine Preise, keine Berechnung. Zusatzhinweise sind textarea für Kontexte."
+    },
+    "Rechnungs-PDF erstellen": {
+      "placeholders_set": 4,
+      "defaults_keys": ["erstellt_am"],
+      "computed_keys": [],
+      "reason": "PDF-Dokumentation einer existierenden Rechnung (Applookup auf Rechnungen mit Kontext-Numeric-Felder). Erstellt-Daten sind Meta. Keine Berechnung."
+    }
+  }
+}
