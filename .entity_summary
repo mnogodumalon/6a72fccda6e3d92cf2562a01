@@ -1,0 +1,49 @@
+Legend: `!` after a field name = required (from the app's base view) —
+a step form that writes such a field must not submit it empty.
+A lookup field lists its keys after the type (`[lookup/select: a|b|c]`);
+these are the ONLY valid write values — quote them into the brief verbatim,
+the matching labels come from LOOKUP_OPTIONS at runtime.
+`⚙` lists the service methods for that entity, spelled exactly.
+`✚` lists the entity's Enriched* fields and its enrich() signature,
+spelled exactly — quote both verbatim; an invented enriched field or
+a missing map is a guaranteed type error.
+
+Modules — copy these paths verbatim into a subagent brief:
+  @/types/app                            entity types, APP_IDS, LOOKUP_OPTIONS
+  @/types/enriched                       EnrichedFahrzeuge, EnrichedAuftraege, EnrichedRechnungen, EnrichedJahresinspektionPlanen, EnrichedRechnungsPdfErstellen — the COMPLETE list, no other Enriched* type exists
+  @/lib/enrich                           the enrich functions — exact fields and signatures on the `✚` line of each entity below; every listed map is REQUIRED, and no other enriched field exists
+  @/services/livingAppsService           LivingAppsService, createRecordUrl, extractRecordId
+  @/hooks/useDashboardData               useDashboardData
+  @/lib/formatters                       lookupKey, formatDate
+  @/components/blocks/IntentWizardShell  IntentWizardShell
+  @/components/blocks/EntitySelectStep   EntitySelectStep
+  @/components/blocks/StatusBadge        StatusBadge, getStatusColor
+  @/components/blocks/BudgetTracker      BudgetTracker
+There is NO `@/config/appIds`, no `@/config/lookupOptions` and no
+`@/lib/urlUtils` — APP_IDS and LOOKUP_OPTIONS come from `@/types/app`,
+createRecordUrl from the service. Note the lowercase `l` in the service path.
+
+- Kunden (kunden): nachname![string/text], email[string/email], telefon[string/tel], strasse[string/text], hausnummer[string/text], plz[string/text], ort[string/text], vorname![string/text]
+  ⚙ getKunden() · getKundenEntry(id) · createKundenEntry(fields) · updateKundenEntry(id, fields) · deleteKundenEntry(id)
+- Fahrzeuge (fahrzeuge): kennzeichen![string/text], marke![string/text], modell![string/text], baujahr[number], fin[string/text], kilometerstand[number], letzte_inspektion[date/date], kunde![applookup/select]
+  ⚙ getFahrzeuge() · getFahrzeugeEntry(id) · createFahrzeugeEntry(fields) · updateFahrzeugeEntry(id, fields) · deleteFahrzeugeEntry(id)
+  ✚ EnrichedFahrzeuge adds ONLY kundeName — via enrichFahrzeuge(fahrzeuge, { kundenMap }), all maps required
+  → kunde links to app_id 6a72fc9104c1cf3550884042
+- Aufträge (auftraege): auftragsnummer![string/text], status![lookup/select: offen|in_bearbeitung|abgeschlossen|storniert], arbeitsbeschreibung![string/textarea], geplanter_termin[date/datetimeminute], fertigstellung[date/date], bemerkungen[string/textarea], kunde![applookup/select], fahrzeug![applookup/select]
+  ⚙ getAuftraege() · getAuftraegeEntry(id) · createAuftraegeEntry(fields) · updateAuftraegeEntry(id, fields) · deleteAuftraegeEntry(id)
+  ✚ EnrichedAuftraege adds ONLY kundeName, fahrzeugName — via enrichAuftraege(auftraege, { kundenMap, fahrzeugeMap }), all maps required
+  → kunde links to app_id 6a72fc9104c1cf3550884042
+  → fahrzeug links to app_id 6a72fc993d30ced0a588eec6
+- Rechnungen (rechnungen): rechnungsnummer![string/text], rechnungsdatum![date/date], faelligkeitsdatum![date/date], status![lookup/select: offen|bezahlt|ueberfaellig|storniert], nettobetrag![number], mwst_satz![lookup/radio: mwst_19|mwst_7|mwst_0], bruttobetrag![number], bemerkungen[string/textarea], pdf_dokument[file], kunde![applookup/select], auftrag[applookup/select]
+  ⚙ getRechnungen() · getRechnungenEntry(id) · createRechnungenEntry(fields) · updateRechnungenEntry(id, fields) · deleteRechnungenEntry(id)
+  ✚ EnrichedRechnungen adds ONLY kundeName, auftragName — via enrichRechnungen(rechnungen, { kundenMap, auftraegeMap }), all maps required
+  → kunde links to app_id 6a72fc9104c1cf3550884042
+  → auftrag links to app_id 6a72fc9acfc6520c66b0c8e0
+- Jahresinspektion planen (jahresinspektion_planen): fahrzeug![applookup/select], wunschtermin![date/datetimeminute], zusatzhinweise[string/textarea]
+  ⚙ getJahresinspektionPlanen() · getJahresinspektionPlanenEntry(id) · createJahresinspektionPlanenEntry(fields) · updateJahresinspektionPlanenEntry(id, fields) · deleteJahresinspektionPlanenEntry(id)
+  ✚ EnrichedJahresinspektionPlanen adds ONLY fahrzeugName — via enrichJahresinspektionPlanen(jahresinspektionPlanen, { fahrzeugeMap }), all maps required
+  → fahrzeug links to app_id 6a72fc993d30ced0a588eec6
+- Rechnungs-PDF erstellen (rechnungs_pdf_erstellen): rechnung![applookup/select], pdf_datei![file], erstellt_am![date/date], erstellt_von[string/text], anmerkungen[string/textarea]
+  ⚙ getRechnungsPdfErstellen() · getRechnungsPdfErstellenEntry(id) · createRechnungsPdfErstellenEntry(fields) · updateRechnungsPdfErstellenEntry(id, fields) · deleteRechnungsPdfErstellenEntry(id)
+  ✚ EnrichedRechnungsPdfErstellen adds ONLY rechnungName — via enrichRechnungsPdfErstellen(rechnungsPdfErstellen, { rechnungenMap }), all maps required
+  → rechnung links to app_id 6a72fc9b3efc591b5983de85

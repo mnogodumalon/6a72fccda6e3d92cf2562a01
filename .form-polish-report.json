@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 7,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten: Name, Email, Adresse. Keine Berechnung, keine Applookup-Ketten, keine Numerikfelder mit rechnerischer Beziehung."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Fahrzeugdaten mit Baujahr und Kilometerstand als Informationsfelder. Keine Multiplikationen, keine Dauer-Berechnung, keine Lookup-Produkte."
+    },
+    "Aufträge": {
+      "placeholders_set": 7,
+      "defaults_keys": ["status", "geplanter_termin"],
+      "computed_keys": [],
+      "reason": "Auftragsverwaltung mit Datumsfeldern (geplant vs. tatsächlich). Keine Zeitdifferenz zur Dauer-Berechnung nötig, keine Preise, keine Numerik-Multiplikationen."
+    },
+    "Rechnungen": {
+      "placeholders_set": 8,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "status", "mwst_satz"],
+      "computed_keys": ["_mwst_betrag", "bruttobetrag"],
+      "reason": "Rechnungs-Entität mit explizitem Netto-Brutto-Schema (Backend-Felder nettobetrag + bruttobetrag). MwSt.-Satz als Lookup mit drei Optionen (19%, 7%, 0%) → Conditional-Switch in Modus 2 für _mwst_betrag (virtuell), dann Brutto als Summe von Netto + MwSt."
+    },
+    "Jahresinspektion planen": {
+      "placeholders_set": 3,
+      "defaults_keys": ["wunschtermin"],
+      "computed_keys": [],
+      "reason": "Planungs-Formular für Inspektionstermine. Keine Berechnung: nur Fahrzeug-Lookup, Termin und Hinweistext."
+    },
+    "Rechnungs-PDF erstellen": {
+      "placeholders_set": 4,
+      "defaults_keys": ["erstellt_am"],
+      "computed_keys": [],
+      "reason": "PDF-Erstellungs-Workflow: Rechnung wählen, Erstellungsdatum und Notizen. Keine Berechnung nötig — Nettobetrag und Bruttobetrag sind auf dem Rechnung-Applookup-Target vorhanden, nicht hier."
+    }
+  }
+}

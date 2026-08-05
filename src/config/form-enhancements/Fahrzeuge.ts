@@ -1,0 +1,10 @@
+import type { FormEnhancements } from './types';
+
+export const formEnhancements: FormEnhancements = {
+  fieldOrder: ['kennzeichen', 'marke', 'modell', 'baujahr', 'kilometerstand', 'fin', 'letzte_inspektion', 'kunde'],
+  defaults: {},
+  computed: {},
+};
+
+export const computedDeps: Record<string, string[]> = {};
+export const computedApplookupRefs: Record<string, {lookupKey: string}[]> = {};
