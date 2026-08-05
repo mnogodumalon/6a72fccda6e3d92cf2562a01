@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 7,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, E-Mail, Adresse), keine Preise oder Dauer-Beziehungen — nichts berechenbar"
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["letzte_inspektion"],
+      "computed_keys": [],
+      "reason": "Fahrzeugdaten mit Inspektionsdatum; keine Preis-Applookups oder Dauer-Paare — Defaults nur für Inspektionsdatum (heute)"
+    },
+    "Aufträge": {
+      "placeholders_set": 7,
+      "defaults_keys": ["status", "geplanter_termin"],
+      "computed_keys": [],
+      "reason": "Workflow-Entity mit Status und Terminen; keine Number-Felder für Berechnung — Defaults für Workflow-Start (offen) und geplanter Termin (heute mit Zeit)"
+    },
+    "Rechnungen": {
+      "placeholders_set": 8,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "status", "mwst_satz"],
+      "computed_keys": ["mwst_betrag", "bruttobetrag"],
+      "reason": "Klassisches Rechnungs-Schema mit Netto-Brutto-Tripel; MwSt-Betrag und Bruttobetrag sind Conditional-Computeds auf Lookup-Satz (MODUS 2 mit lookupKey-Switch)"
+    },
+    "Jahresinspektion planen": {
+      "placeholders_set": 3,
+      "defaults_keys": ["wunschtermin"],
+      "computed_keys": [],
+      "reason": "Inspektions-Request mit Fahrzeug und Wunschtermin; keine numerischen Berechnungen — Defaults nur für Termin (heute mit Zeit)"
+    },
+    "Rechnungs-PDF erstellen": {
+      "placeholders_set": 4,
+      "defaults_keys": ["erstellt_am"],
+      "computed_keys": [],
+      "reason": "Dokumentations-Formular ohne Preise oder Aufrechnungen — Defaults nur für Dokumentationsdatum (heute)"
+    }
+  }
+}

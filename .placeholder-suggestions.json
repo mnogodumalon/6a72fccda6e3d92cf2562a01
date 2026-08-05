@@ -1,0 +1,51 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "email": "z. B. max@example.com",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "plz": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "vorname": "z. B. Max"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. B-AB 1234",
+    "marke": "z. B. Volkswagen",
+    "modell": "z. B. Golf",
+    "baujahr": "z. B. 2022",
+    "fin": "z. B. WVWZZZ3CZ9E123456",
+    "kilometerstand": "z. B. 45000",
+    "letzte_inspektion": "Wann fand die letzte Inspektion statt?",
+    "kunde": "Besitzer wählen"
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AU-2026-001",
+    "arbeitsbeschreibung": "Was muss repariert/gewartet werden? Beschreibe Art und Umfang der Arbeiten.",
+    "geplanter_termin": "Wann soll die Arbeit stattfinden?",
+    "fertigstellung": "Wann war die Arbeit fertig?",
+    "bemerkungen": "Besonderheiten, durchgeführte Maßnahmen, Teile...",
+    "kunde": "Kundendaten wählen",
+    "fahrzeug": "Welches Fahrzeug bearbeiten?"
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. R-2026-001",
+    "rechnungsdatum": "Ausgabedatum der Rechnung",
+    "faelligkeitsdatum": "Bis wann muss bezahlt werden?",
+    "nettobetrag": "z. B. 150,00",
+    "bruttobetrag": "z. B. 178,50",
+    "bemerkungen": "Besondere Zahlungskonditionen, Hinweise...",
+    "kunde": "Kundendaten wählen",
+    "auftrag": "Referenz-Auftrag (optional)"
+  },
+  "JahresinspektionPlanenDialog.tsx": {
+    "fahrzeug": "Welches Fahrzeug zur Inspektion?",
+    "wunschtermin": "Wann soll es inspiziert werden?",
+    "zusatzhinweise": "Besonderheiten, bekannte Probleme, Wünsche des Kunden..."
+  },
+  "RechnungsPdfErstellenDialog.tsx": {
+    "rechnung": "Rechnung wählen",
+    "erstellt_am": "Heute",
+    "erstellt_von": "Dein Name oder Initialien",
+    "anmerkungen": "Notizen zu diesem Dokument, z. B. Besonderheiten..."
+  }
+}
