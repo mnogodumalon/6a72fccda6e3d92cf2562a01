@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, Adresse, Kontakt) — keine Number-Felder, keine Lookup-Multiplizierung, nichts berechenbar"
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["letzte_inspektion"],
+      "computed_keys": [],
+      "reason": "Fahrzeug-Stammdaten mit applookup auf Kunden — baujahr und kilometerstand sind erfasste Werte (nicht berechenbar), letzte_inspektion wird heute als Aktualisierung vorbelegt"
+    },
+    "Aufträge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["status", "geplanter_termin"],
+      "computed_keys": [],
+      "reason": "Workflow-Entity mit Status-Lookup und zwei Termine (geplant/fertig) — Dauer zwischen Terminen ist nicht berechenbar (kein Preis-Dimension), daher kein virtueller Dauer-Key; status wird auf 'offen' vorbelegt, geplanter_termin auf heute"
+    },
+    "Rechnungen": {
+      "placeholders_set": 10,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "status", "mwst_satz"],
+      "computed_keys": ["mwst_betrag", "bruttobetrag"],
+      "reason": "Klassische Rechnungs-Entity mit netto + MwSt-Satz + brutto — zwei MODUS-2 computed-Funktionen (mwst_betrag basiert auf Lookup-Satz, bruttobetrag ist netto+mwst); defaults setzen rechnungsdatum=heute, faelligkeitsdatum=+14 Tage, status='offen', mwst_satz='19%'"
+    },
+    "JahresinspektionPlanen": {
+      "placeholders_set": 3,
+      "defaults_keys": ["wunschtermin"],
+      "computed_keys": [],
+      "reason": "Workflow-Formular für Inspektions-Terminplanung — applookup auf Fahrzeug, ein datetime, Notizen; keine Berechnung nötig; wunschtermin wird heute mit Zeit vorbelegt"
+    },
+    "RechnungsPdfErstellen": {
+      "placeholders_set": 4,
+      "defaults_keys": ["erstellt_am"],
+      "computed_keys": [],
+      "reason": "Workflow-Formular für PDF-Erstellung — applookup auf Rechnung, Dokumentationsdatum, Ersteller, Notizen; keine Berechnung (reine Metadaten); erstellt_am wird heute vorbelegt"
+    }
+  }
+}

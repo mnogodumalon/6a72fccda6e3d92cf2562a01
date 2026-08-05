@@ -1,0 +1,55 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "vorname": "z. B. Michael",
+    "email": "z. B. michael@example.de",
+    "telefon": "z. B. 030-12345678",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "plz": "z. B. 10115",
+    "ort": "z. B. Berlin"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. BE-AB-2026",
+    "marke": "z. B. BMW",
+    "modell": "z. B. 3er Serie",
+    "baujahr": "z. B. 2022",
+    "fin": "z. B. WBADT43452G123456",
+    "kilometerstand": "z. B. 45000",
+    "letzte_inspektion": "Wann war die letzte Inspektion?",
+    "kunde": "Kundenname eingeben oder wählen"
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. A-2026-001",
+    "status": "Status auswählen",
+    "arbeitsbeschreibung": "Beschreibe die durchzuführende Arbeit, Mängel, Reparaturen...",
+    "geplanter_termin": "Wann soll die Arbeit stattfinden?",
+    "fertigstellung": "Wann wurde die Arbeit fertiggestellt?",
+    "bemerkungen": "Besonderheiten, Anmerkungen, Zusatzarbeiten...",
+    "kunde": "Kundenname eingeben oder wählen",
+    "fahrzeug": "Kennzeichen oder Fahrzeugmodell eingeben"
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. R-2026-001",
+    "rechnungsdatum": "Rechnungsdatum",
+    "faelligkeitsdatum": "Wann ist die Rechnung fällig?",
+    "status": "Status auswählen",
+    "nettobetrag": "z. B. 1500",
+    "mwst_satz": "MwSt.-Satz wählen",
+    "bruttobetrag": "Wird automatisch berechnet",
+    "bemerkungen": "Zahlungshinweise, Konditionen, Notizen...",
+    "kunde": "Kundenname eingeben oder wählen",
+    "auftrag": "Zugehöriger Auftrag eingeben oder wählen"
+  },
+  "JahresinspektionPlanenDialog.tsx": {
+    "fahrzeug": "Kennzeichen oder Fahrzeugmodell wählen",
+    "wunschtermin": "Wann soll die Inspektion stattfinden?",
+    "zusatzhinweise": "Besondere Anforderungen, Verfügbarkeiten, Wünsche..."
+  },
+  "RechnungsPdfErstellenDialog.tsx": {
+    "rechnung": "Rechnung nach Nummer oder Datum wählen",
+    "erstellt_am": "PDF-Erstellungsdatum",
+    "erstellt_von": "z. B. Max Mustermann",
+    "anmerkungen": "Interne Notizen zum Dokument..."
+  }
+}
