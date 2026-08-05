@@ -20,7 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
-import { IconCalendarCheck, IconFileText } from '@tabler/icons-react';
+import { IconCalendarCheck, IconFileText, IconCalendarPlus, IconFileInvoice } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -38,6 +38,8 @@ export const INTENTS: IntentLink[] = [
   // <custom:intents>
   { path: '/intents/jahresinspektion', label: 'Jahresinspektion', icon: IconCalendarCheck, description: 'Jahresinspektion in 2 Schritten planen' },
   { path: '/intents/rechnung-pdf', label: 'Rechnungs-PDF', icon: IconFileText, description: 'Rechnung als PDF-Dokument erstellen' },
+  { path: '/intents/jahresinspektion-planen', label: 'Jahresinspektion planen', icon: IconCalendarPlus, description: 'Fahrzeug wählen und Jahresinspektion mit Auftrag anlegen' },
+  { path: '/intents/rechnung-pdf-erstellen', label: 'Rechnung als PDF', icon: IconFileInvoice, description: 'Rechnung auswaehlen und als PDF-Eintrag speichern' },
   // </custom:intents>
 ];
 

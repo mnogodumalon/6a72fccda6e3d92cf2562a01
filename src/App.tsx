@@ -17,13 +17,13 @@ import AuftraegePage from '@/pages/AuftraegePage';
 import AuftraegeDetailPage from '@/pages/AuftraegeDetailPage';
 import RechnungenPage from '@/pages/RechnungenPage';
 import RechnungenDetailPage from '@/pages/RechnungenDetailPage';
-import JahresinspektionPlanenPage from '@/pages/JahresinspektionPlanenPage';
 import JahresinspektionPlanenDetailPage from '@/pages/JahresinspektionPlanenDetailPage';
-import RechnungsPdfErstellenPage from '@/pages/RechnungsPdfErstellenPage';
 import RechnungsPdfErstellenDetailPage from '@/pages/RechnungsPdfErstellenDetailPage';
 // <custom:imports>
 import JahresinspektionIntent from '@/pages/intents/JahresinspektionIntent';
 import RechnungPdfIntent from '@/pages/intents/RechnungPdfIntent';
+const JahresinspektionPlanenPage = lazy(() => import('@/pages/intents/JahresinspektionPlanenPage'));
+const RechnungPdfErstellenPage = lazy(() => import('@/pages/intents/RechnungPdfErstellenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -48,15 +48,17 @@ export default function App() {
                 <Route path="auftraege/:id" element={<AuftraegeDetailPage />} />
                 <Route path="rechnungen" element={<RechnungenPage />} />
                 <Route path="rechnungen/:id" element={<RechnungenDetailPage />} />
-                <Route path="jahresinspektion-planen" element={<JahresinspektionPlanenPage />} />
+                <Route path="jahresinspektion-planen" element={<Suspense fallback={null}><JahresinspektionPlanenPage /></Suspense>} />
                 <Route path="jahresinspektion-planen/:id" element={<JahresinspektionPlanenDetailPage />} />
-                <Route path="rechnungs-pdf-erstellen" element={<RechnungsPdfErstellenPage />} />
+                <Route path="rechnungs-pdf-erstellen" element={<Suspense fallback={null}><RechnungPdfErstellenPage /></Suspense>} />
                 <Route path="rechnungs-pdf-erstellen/:id" element={<RechnungsPdfErstellenDetailPage />} />
                 <Route path="admin" element={<AdminPage />} />
                 <Route path="verwaltung/oeffentliche-seiten" element={<PublicPagesAdmin />} />
                 {/* <custom:routes> */}
                 <Route path="intents/jahresinspektion" element={<JahresinspektionIntent />} />
                 <Route path="intents/rechnung-pdf" element={<RechnungPdfIntent />} />
+                <Route path="intents/jahresinspektion-planen" element={<Suspense fallback={null}><JahresinspektionPlanenPage /></Suspense>} />
+                <Route path="intents/rechnung-pdf-erstellen" element={<Suspense fallback={null}><RechnungPdfErstellenPage /></Suspense>} />
                 {/* </custom:routes> */}
               </Route>
             </Routes>
