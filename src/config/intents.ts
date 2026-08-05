@@ -20,7 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
-import { IconCalendarStats, IconFileInvoice } from '@tabler/icons-react';
+import { IconCalendarStats, IconFileInvoice, IconCalendarPlus } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -38,6 +38,7 @@ export const INTENTS: IntentLink[] = [
   // <custom:intents>
   { path: '/intents/jahresinspektion-planen', label: 'Jahresinspektion', icon: IconCalendarStats, description: 'Fahrzeug auswählen und Wartungsauftrag automatisch anlegen' },
   { path: '/intents/rechnung-pdf-erstellen', label: 'Rechnung als PDF', icon: IconFileInvoice, description: 'Rechnung als PDF-Dokument erstellen und speichern' },
+  { path: '/intents/rechnung-pdf', label: 'Rechnung als PDF', icon: IconFileInvoice, description: 'Rechnung als PDF generieren und an der Rechnung speichern' },
   // </custom:intents>
 ];
 
