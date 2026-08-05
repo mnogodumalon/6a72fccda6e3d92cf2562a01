@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Kunden": {
+      "placeholders_set": 7,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten (Name, E-Mail, Adresse). Keine numerischen Felder, keine applookups mit Preis-Targets. Keine Berechnungen erkennbar."
+    },
+    "Fahrzeuge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["letzte_inspektion"],
+      "computed_keys": [],
+      "reason": "Fahrzeug-Stammdaten mit dokumentarischen Zahlen (Baujahr, Kilometerstand). Kein Datumspaar für Dauer. Applookup auf Kunden ohne Preis-Target. Keine Berechnung."
+    },
+    "Aufträge": {
+      "placeholders_set": 8,
+      "defaults_keys": ["status", "geplanter_termin"],
+      "computed_keys": [],
+      "reason": "Auftragserfassung ohne Preiskomponenten. Zwei date-Felder (geplanter_termin, fertigstellung) sind nicht paarig für Dauer-Berechnung. Applookups auf Kunden und Fahrzeuge ohne Preis-Targets. Kosten gehören zu Rechnungen, nicht zu Aufträgen."
+    },
+    "Rechnungen": {
+      "placeholders_set": 10,
+      "defaults_keys": ["rechnungsdatum", "faelligkeitsdatum", "status", "mwst_satz"],
+      "computed_keys": ["_mwst_betrag", "bruttobetrag"],
+      "reason": "Klares Netto-Brutto-Szenario mit lookup-gesteuerten MwSt-Sätzen (19%, 7%, 0%). Computed: _mwst_betrag (virtuelle Zwischensumme basierend auf nettobetrag × satz%), bruttobetrag = netto + mwst. Applookups (kunde, auftrag) haben keine numerischen Targets."
+    },
+    "Jahresinspektion planen": {
+      "placeholders_set": 3,
+      "defaults_keys": ["wunschtermin"],
+      "computed_keys": [],
+      "reason": "Intent-Entität (einfaches Erfassungsformular) zur Terminplanung. Nur applookup (fahrzeug) und Zeitstempel. Keine numerischen Felder, keine Berechnungen."
+    },
+    "Rechnungs-PDF erstellen": {
+      "placeholders_set": 4,
+      "defaults_keys": ["erstellt_am"],
+      "computed_keys": [],
+      "reason": "Intent-Entität für PDF-Export-Dokumentation. Applookup (rechnung) nur zur Referenz. Keine numerischen Operationen im Dialog nötig."
+    }
+  }
+}

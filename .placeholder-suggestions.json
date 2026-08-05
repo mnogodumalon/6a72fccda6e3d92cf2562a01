@@ -1,0 +1,54 @@
+{
+  "KundenDialog.tsx": {
+    "nachname": "z. B. Müller",
+    "vorname": "z. B. Max",
+    "email": "z. B. max@beispiel.de",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "plz": "z. B. 10115",
+    "ort": "z. B. Berlin"
+  },
+  "FahrzeugeDialog.tsx": {
+    "kennzeichen": "z. B. BER-AB-123",
+    "marke": "z. B. BMW",
+    "modell": "z. B. 3er",
+    "baujahr": "z. B. 2020",
+    "fin": "z. B. WBAYZ81020",
+    "kilometerstand": "z. B. 45000",
+    "letzte_inspektion": "Wann war die letzte Inspektion?",
+    "kunde": "Welcher Kunde besitzt das Fahrzeug?"
+  },
+  "AuftraegeDialog.tsx": {
+    "auftragsnummer": "z. B. AU-2026-001",
+    "status": "Status wählen",
+    "arbeitsbeschreibung": "Was soll repariert oder gewartet werden? Spezielle Wünsche?",
+    "geplanter_termin": "Wann soll die Arbeit stattfinden?",
+    "fertigstellung": "Wann wurde die Arbeit abgeschlossen?",
+    "bemerkungen": "Besonderheiten, Ergänzungen, Notizen...",
+    "kunde": "Welcher Kunde ist betroffen?",
+    "fahrzeug": "Welches Fahrzeug?"
+  },
+  "RechnungenDialog.tsx": {
+    "rechnungsnummer": "z. B. RE-2026-001",
+    "rechnungsdatum": "Rechnungsdatum wählen",
+    "faelligkeitsdatum": "Wann ist die Rechnung fällig?",
+    "status": "Status wählen",
+    "nettobetrag": "z. B. 1200,50",
+    "mwst_satz": "Mehrwertsteuersatz wählen",
+    "bruttobetrag": "Berechnet sich aus Netto + MwSt",
+    "bemerkungen": "Zahlungsbedingungen, Kontoauszug, Zahlungsinfo...",
+    "kunde": "Welcher Kunde soll zahlen?",
+    "auftrag": "Welcher Auftrag ist Basis?"
+  },
+  "JahresinspektionPlanenDialog.tsx": {
+    "fahrzeug": "Welches Fahrzeug muss inspiziert werden?",
+    "wunschtermin": "Wann soll die Inspektion stattfinden?",
+    "zusatzhinweise": "Spezielle Prüfungen, bekannte Mängel, Kundenhinweise..."
+  },
+  "RechnungsPdfErstellenDialog.tsx": {
+    "rechnung": "Welche Rechnung soll als PDF exportiert werden?",
+    "erstellt_am": "Exportdatum wählen",
+    "erstellt_von": "z. B. Max Müller",
+    "anmerkungen": "Besonderheiten beim Export, Signaturdetails, interne Notizen..."
+  }
+}
